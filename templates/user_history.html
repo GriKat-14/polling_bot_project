@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>История ответов</title>
+</head>
+<body>
+
+<h1>История ответов пользователя</h1>
+
+<h3>
+    Пользователь:
+    {{ user.username if user.username else "Без username" }}
+</h3>
+
+<p>
+    Telegram ID:
+    {{ user.telegram_id }}
+</p>
+
+<hr>
+
+{% if history %}
+
+<table border="1" cellpadding="5">
+
+    <tr>
+        <th>Опрос</th>
+        <th>Вопрос</th>
+        <th>Ответ</th>
+    </tr>
+
+    {% for row in history %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p>Пользователь ещё не проходил опросы.</p>
+
+{% endif %}
+
+<br>
+
+<a href="/users">← Назад к списку пользователей</a>
+
+</body>
+</html>

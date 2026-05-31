@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Пользователи</title>
+</head>
+<body>
+
+<h1>Пользователи</h1>
+
+<table border="1" cellpadding="5">
+
+    <tr>
+        <th>ID</th>
+        <th>Telegram ID</th>
+        <th>Username</th>
+        <th>История ответов</th>
+    </tr>
+
+    {% for user in users %}
+    <tr>
+
+        <td>{{ user.id }}</td>
+        <td>{{ user.telegram_id }}</td>
+        <td>{{ user.username }}</td>
+
+        <td>
+            <a href="/users/{{ user.id }}">
+                Посмотреть ответы
+            </a>
+        </td>
+
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">На главную</a>
+
+</body>
+</html>

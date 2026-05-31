@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Опросы</title>
+</head>
+<body>
+
+<h1>Опросы</h1>
+
+<h2>Создать опрос</h2>
+
+<form action="/polls/create" method="post">
+
+    <input
+        type="text"
+        name="title"
+        placeholder="Название опроса"
+        required
+    >
+
+    <br><br>
+
+    <textarea
+        name="description"
+        placeholder="Описание"
+    ></textarea>
+
+    <br><br>
+
+    <button type="submit">
+        Создать
+    </button>
+
+</form>
+
+<hr>
+
+{% for item in polls_data %}
+
+<div style="border:1px solid black; padding:15px; margin-bottom:20px;">
+
+    <h2>
+        {{ item.poll.title }}
+
+        <a
+            href="/polls/{{ item.poll.id }}/chart"
+            target="_blank"
+            style="margin-left:15px;"
+        >
+            📊 График
+        </a>
+
+        <a
+            href="/polls/{{ item.poll.id }}/csv"
+            style="margin-left:10px;"
+        >
+            📥 CSV
+        </a>
+
+        <form
+            action="/polls/delete/{{ item.poll.id }}"
+            method="post"
+            style="display:inline;"
+        >
+            <button type="submit">
+                Удалить опрос
+            </button>
+        </form>
+    </h2>
+
+    <p>{{ item.poll.description }}</p>
+
+    <h3>Добавить вопрос</h3>
+
+    <form action="/questions/create" method="post">
+
+        <input
+            type="hidden"
+            name="poll_id"
+            value="{{ item.poll.id }}"
+        >
+
+        <input
+            type="text"
+            name="question_text"
+            placeholder="Текст вопроса"
+            required
+        >
+
+        <button type="submit">
+            Добавить вопрос
+        </button>
+
+    </form>
+
+    <hr>
+
+    {% for q in item.questions %}
+
+    <div style="margin-left:20px;">
+
+        <b>{{ q.question.question_text }}</b>
+
+        <form
+            action="/questions/delete/{{ q.question.id }}"
+            method="post"
+            style="display:inline;"
+        >
+            <button type="submit">
+                Удалить вопрос
+            </button>
+        </form>
+
+        <ul>
+
+            {% for option in q.options %}
+
+            <li>
+
+                {{ option.option_text }}
+
+                <form
+                    action="/options/delete/{{ option.id }}"
+                    method="post"
+                    style="display:inline;"
+                >
+                    <button type="submit">
+                        Удалить
+                    </button>
+                </form>
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+        <form action="/options/create" method="post">
+
+            <input
+                type="hidden"
+                name="question_id"
+                value="{{ q.question.id }}"
+            >
+
+            <input
+                type="text"
+                name="option_text"
+                placeholder="Новый вариант ответа"
+                required
+            >
+
+            <button type="submit">
+                Добавить вариант
+            </button>
+
+        </form>
+
+    </div>
+
+    <hr>
+
+    {% endfor %}
+
+</div>
+
+{% endfor %}
+
+<br>
+
+<a href="/">← На главную</a>
+
+</body>
+</html>
